@@ -66,7 +66,7 @@ jobs:
         with:
           command: run
           prompt: "say hi"
-          role: assistant:general
+          role: developer
           model: octohub:deepseek-v4-flash
         env:
           OCTOHUB_API_KEY: ${{ secrets.OCTOHUB_API_KEY }}
@@ -95,7 +95,7 @@ jobs:
 
           [[steps]]
           name   = "greet"
-          role   = "assistant:general"
+          role   = "developer"
           model  = "octohub:deepseek-v4-flash"
           prompt = "Reply with a short greeting to: {{input}}"
           TOML

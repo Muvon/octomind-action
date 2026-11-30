@@ -14,7 +14,7 @@ This repo ships two actions:
 ## Features
 
 - **Multi-provider** — OpenRouter, Anthropic, OpenAI, DeepSeek, Google, AWS Bedrock, Cloudflare
-- **Role-based agents** — Use specialized roles from the built-in registry or custom taps
+- **Role-based agents** — Use `developer` from the default tap for engineering tasks; no `tap` input is needed
 - **Multi-step workflows** — Drive TOML pipelines (sequential, parallel, loop, conditional)
 - **PR commenting** — Post results directly to pull requests (full or collapsible)
 - **Session support** — Named sessions with resume capability across workflow runs
@@ -28,6 +28,7 @@ This repo ships two actions:
 ```yaml
 - uses: muvon/octomind-action@v2
   with:
+    role: developer
     prompt: "Review this code for issues"
   env:
     OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -51,7 +52,7 @@ This repo ships two actions:
 | Input | Required | Default | Description |
 |-------|----------|---------|-------------|
 | `prompt` | **yes** | — | Task or message to send to octomind |
-| `role` | no | config default | Role to use (e.g. `developer:rust`) |
+| `role` | no | config default | Tap agent tag (e.g. `developer`) or configured role |
 | `model` | no | — | Model override (e.g. `openrouter:anthropic/claude-sonnet-4`) |
 | `name` | no | — | Session name — creates or resumes a named session |
 | `resume` | no | — | Resume a specific session by name |
@@ -169,7 +170,7 @@ jobs:
 
       - uses: muvon/octomind-action@v2
         with:
-          role: developer:rust
+          role: developer
           prompt: "Review this PR for security issues and suggest fixes"
           comment: full
         env:
@@ -204,12 +205,12 @@ name = "develop"
 
 [[steps]]
 name   = "context"
-role   = "developer:context"
+role   = "developer"
 prompt = "Gather the key files and lines for this spec:\n{{input}}"
 
 [[steps]]
 name   = "implement"
-role   = "developer:general"
+role   = "developer"
 prompt = "Implement the spec using this context:\n<context>{{context}}</context>\n\nSpec:\n{{input}}"
 ```
 

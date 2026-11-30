@@ -16,7 +16,7 @@ inputs:
     description: 'Task or message to send to octomind'
     required: true
   role:
-    description: 'Role to use (e.g. developer:rust). Defaults to config default'
+    description: 'Tap agent tag (e.g. developer) or configured role. Omit to use the configured default'
     required: false
   model:
     description: 'Model override (e.g. openrouter:anthropic/claude-sonnet-4)'

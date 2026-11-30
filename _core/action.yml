@@ -35,7 +35,7 @@ inputs:
     default: ${{ github.token }}
   # --- run only ---
   role:
-    description: 'Role to use (e.g. developer:rust). Defaults to config default'
+    description: 'Tap agent tag (e.g. developer) or configured role. Omit to use the configured default'
     required: false
   max_cost:
     description: 'run only: positive session spending threshold in USD'
