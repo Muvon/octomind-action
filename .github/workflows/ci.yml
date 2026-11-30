@@ -53,7 +53,6 @@ jobs:
           - ubuntu-24.04        # x86_64 Linux
           - ubuntu-24.04-arm    # aarch64 Linux
           - macos-15            # aarch64 macOS (M-series)
-          - macos-15-intel      # x86_64 macOS (Intel)
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
